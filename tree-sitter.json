@@ -1,0 +1,15 @@
+{
+  "grammars": [{
+    "name": "mufi",
+    "camelcase": "Mufi",
+    "scope": "source.mufi",
+    "path": ".",
+    "file-types": ["mufi"],
+    "highlights": "zed/languages/mufi/highlights.scm"
+  }],
+  "metadata": {
+    "version": "0.1.0",
+    "description": "Tree-sitter grammar for Mufi-lang"
+  },
+  "bindings": {"c": true}
+}

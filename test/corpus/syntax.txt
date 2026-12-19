@@ -1,0 +1,202 @@
+==================
+Declarations, classes, and imports
+==================
+
+import math as maths;
+from "util.mufi" import scale, clamp;
+pub const VERSION = "1";
+pub fun twice(x) { return x * 2; }
+class Child < Parent {
+    init(value) { self.value = value; }
+    read() { return super.read(); }
+}
+
+---
+
+(source_file
+  (import_statement
+    (identifier)
+    (identifier))
+  (from_import_statement
+    (string)
+    (identifier)
+    (identifier))
+  (constant_declaration
+    (identifier)
+    (string))
+  (function_declaration
+    (identifier)
+    (parameters
+      (identifier))
+    (block
+      (return_statement
+        (arithmetic_expression
+          (identifier)
+          (number)))))
+  (class_declaration
+    (identifier)
+    (identifier)
+    (method_declaration
+      (identifier)
+      (parameters
+        (identifier))
+      (block
+        (expression_statement
+          (assignment_expression
+            (member_expression
+              (self)
+              (identifier))
+            (identifier)))))
+    (method_declaration
+      (identifier)
+      (parameters)
+      (block
+        (return_statement
+          (call_expression
+            (member_expression
+              (super)
+              (identifier))
+            (arguments)))))))
+
+==================
+Control flow and pair precedence
+==================
+
+var x = 1 + 2 * 3;
+var powers = 2 ^ 3 ^ 2;
+var pair = x => 4;
+foreach (n in 1..=5) {
+    if (n == 3) continue;
+    print n;
+}
+switch (x) {
+    case 1..=3 => { print "small"; },
+    case 4 => x = 0,
+    _ => x = 1,
+}
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (binary_expression
+      (number)
+      (arithmetic_expression
+        (number)
+        (number))))
+  (variable_declaration
+    (identifier)
+    (arithmetic_expression
+      (arithmetic_expression
+        (number)
+        (number))
+      (number)))
+  (variable_declaration
+    (identifier)
+    (binary_expression
+      (identifier)
+      (number)))
+  (foreach_statement
+    (identifier)
+    (range_expression
+      (number)
+      (number))
+    (block
+      (if_statement
+        (binary_expression
+          (identifier)
+          (number))
+        (continue_statement))
+      (print_statement
+        (identifier))))
+  (switch_statement
+    (identifier)
+    (case_clause
+      (range_expression
+        (number)
+        (number))
+      (block
+        (print_statement
+          (string))))
+    (case_clause
+      (number)
+      (assignment_expression
+        (identifier)
+        (number)))
+    (case_clause
+      (default_pattern)
+      (assignment_expression
+        (identifier)
+        (number)))))
+
+==================
+Collections, symbols, and strings
+==================
+
+/# outer /# inner #/ outer #/
+sym value;
+var map = #{key: @value, "answer": 42,};
+var matrix = [[1, 2], [3, 4]];
+var slice = matrix[0:end - 1, 0:1];
+var z = 1+2i;
+var text = "//example.com";
+var raw = """quoted: "\"text\""
+and more""";
+print f"/# literal {matrix[0, 0] + 1} and {{braces}} and {}";
+
+---
+
+(source_file
+  (block_comment)
+  (symbol_declaration
+    (identifier))
+  (variable_declaration
+    (identifier)
+    (dictionary
+      (dictionary_entry
+        (identifier)
+        (symbol
+          (identifier)))
+      (dictionary_entry
+        (string)
+        (number))))
+  (variable_declaration
+    (identifier)
+    (vector
+      (vector
+        (number)
+        (number))
+      (vector
+        (number)
+        (number))))
+  (variable_declaration
+    (identifier)
+    (subscript_expression
+      (identifier)
+      (slice
+        (number)
+        (end_bound
+          (number)))
+      (slice
+        (number)
+        (number))))
+  (variable_declaration
+    (identifier)
+    (imaginary_number))
+  (variable_declaration
+    (identifier)
+    (string))
+  (variable_declaration
+    (identifier)
+    (multiline_string))
+  (print_statement
+    (formatted_string
+      (interpolation
+        (binary_expression
+          (subscript_expression
+            (identifier)
+            (number)
+            (number))
+          (number)))
+      (interpolation))))
