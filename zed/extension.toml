@@ -1,13 +1,13 @@
 id = "mufi"
 name = "Mufi"
-version = "0.1.0"
+version = "0.1.1"
 schema_version = 1
-authors = ["Mufi-lang"]
-description = "Mufi-lang syntax highlighting and navigation"
-repository = "file:///Users/mustafif/Projects/tree-sitter-mufi"
+authors = ["Mustafif Khan <me@mustafif.com>"]
+description = "Mufi-Lang syntax highlighting and navigation"
+repository = "https://github.com/Mufi-Lang/tree-sitter-mufi"
 
 [grammars.mufi]
-repository = "file:///Users/mustafif/Projects/tree-sitter-mufi"
+repository = "https://github.com/Mufi-Lang/tree-sitter-mufi"
 rev = "144c858a717a5babc7cdee97beff3f65e2b14989"
 
 [language_servers.mufiz]
