@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package Zed extension
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          cp -r zed "mufi-zed-${VERSION}"
+          zip -r "mufi-zed-${VERSION}.zip" "mufi-zed-${VERSION}"
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Mufi for Zed ${{ github.ref_name }}
+          files: mufi-zed-${{ env.VERSION }}.zip
+          make_latest: true
+          body: |
+            Mufi ${{ github.ref_name }} adds syntax highlighting, bracket matching, indentation, and a symbol outline for `.mufi` files in Zed.
+
+            Download **mufi-zed-${{ env.VERSION }}.zip**, extract it, then run **zed: install dev extension** and select the extracted folder containing `extension.toml`. Zed fetches the pinned Tree-sitter grammar from GitHub.
+
+            A native MufiZ build with the `lsp` command enables live diagnostics, Go to Definition, formatting, and compiler Quick Fixes. See the [setup guide](https://github.com/${{ github.repository }}/tree/${{ github.ref_name }}#enable-the-language-server).
