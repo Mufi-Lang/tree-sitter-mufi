@@ -8,10 +8,36 @@ and semantic checks.
 
 ## Use it in Zed
 
+From the extracted folder, run `sh configure-zed.sh` first. This points Zed to the bundled local grammar repository.
+
 1. Open Zed's command palette and choose **zed: install dev extension**.
 2. Select the `zed` directory inside this checkout.
 3. Open a `.mufi` file. Zed should select **Mufi** and provide highlighting,
    bracket matching, indentation and a symbol outline.
+
+4. Build MufiZ with LSP support using `zig build`. Put the resulting
+   `mufiz` on the PATH available to Zed, or add the absolute executable
+   path to Zed settings.
+
+```json
+{
+  "lsp": {
+    "mufiz": {
+      "binary": {
+        "path": "/absolute/path/to/MufiZ/zig-out/bin/mufiz",
+        "arguments": ["lsp"]
+      }
+    }
+  }
+}
+```
+
+The extension runs `mufiz lsp` for compile diagnostics, go to definition, and
+formatting. Use **editor: format** from the command palette while editing a
+`.mufi` file. Zed formats the current buffer with the same formatter as
+`mufiz fmt`.
+An older MufiZ binary can be replaced by pointing this setting to the
+newly built executable.
 
 The extension pins a grammar commit in this checkout with a `file://` URL.
 If you move the checkout, update that URL in `zed/extension.toml`. To
