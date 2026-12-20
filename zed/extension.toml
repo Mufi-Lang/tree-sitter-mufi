@@ -4,10 +4,10 @@ version = "0.1.0"
 schema_version = 1
 authors = ["Mufi-lang"]
 description = "Mufi-lang syntax highlighting and navigation"
-repository = "file:///Users/mustafif/Projects/tree-sitter-mufi"
+repository = "https://github.com/Mufi-Lang/tree-sitter-mufi"
 
 [grammars.mufi]
-repository = "file:///Users/mustafif/Projects/tree-sitter-mufi"
+repository = "https://github.com/Mufi-Lang/tree-sitter-mufi"
 rev = "144c858a717a5babc7cdee97beff3f65e2b14989"
 
 [language_servers.mufiz]

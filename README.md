@@ -6,18 +6,24 @@ formatted strings, and nested block comments. The parser is designed to
 recover while you edit. MufiZ remains the authority for compiler diagnostics
 and semantic checks.
 
-## Use it in Zed
+## Install in Zed
 
-From the extracted folder, run `sh configure-zed.sh` first. This points Zed to the bundled local grammar repository.
+1. Download and extract `mufi-zed-0.1.0.zip` from
+   [GitHub Releases](https://github.com/Mufi-Lang/tree-sitter-mufi/releases).
+2. In Zed, run **zed: install dev extension** and select the extracted
+   `mufi-zed-0.1.0` directory containing `extension.toml`. If you cloned
+   the repository, select its `zed` directory.
+3. Open a `.mufi` file. Zed selects **Mufi** for syntax highlighting,
+   bracket matching, indentation, and the symbol outline.
 
-1. Open Zed's command palette and choose **zed: install dev extension**.
-2. Select the `zed` directory inside this checkout.
-3. Open a `.mufi` file. Zed should select **Mufi** and provide highlighting,
-   bracket matching, indentation and a symbol outline.
+Zed builds the dev extension and checks out the pinned grammar from GitHub.
+See [Zed's dev extension prerequisites](https://zed.dev/docs/extensions/developing-extensions#developing-an-extension-locally).
 
-4. Build MufiZ with LSP support using `zig build`. Put the resulting
-   `mufiz` on the PATH available to Zed, or add the absolute executable
-   path to Zed settings.
+### Enable the language server
+
+Install a MufiZ build that provides `mufiz lsp`. If it is on Zed's PATH, the
+extension starts it automatically. If you use a local build or have an older
+version on PATH, point Zed at the desired executable in its settings.
 
 ```json
 {
@@ -32,17 +38,9 @@ From the extracted folder, run `sh configure-zed.sh` first. This points Zed to t
 }
 ```
 
-The extension runs `mufiz lsp` for compile diagnostics, go to definition, and
-formatting. Use **editor: format** from the command palette while editing a
-`.mufi` file. Zed formats the current buffer with the same formatter as
+The server provides live compiler diagnostics, Go to Definition, and formatting.
+Run **editor: format** in a `.mufi` buffer to use the same formatter as
 `mufiz fmt`.
-An older MufiZ binary can be replaced by pointing this setting to the
-newly built executable.
-
-The extension pins a grammar commit in this checkout with a `file://` URL.
-If you move the checkout, update that URL in `zed/extension.toml`. To
-distribute the extension, use the published grammar repository's HTTPS URL
-and pin a revision available there. See [Zed's extension guide](https://zed.dev/docs/extensions/developing-extensions).
 
 ## Develop the grammar
 
