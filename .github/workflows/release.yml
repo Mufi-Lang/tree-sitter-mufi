@@ -16,9 +16,19 @@ jobs:
 
       - name: Package Zed extension
         run: |
+          set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
-          cp -r zed "mufi-zed-${VERSION}"
-          zip -r "mufi-zed-${VERSION}.zip" "mufi-zed-${VERSION}"
+          MANIFEST_VERSION="$(python3 -c 'import tomllib; print(tomllib.load(open("zed/extension.toml", "rb"))["version"])')"
+          if [[ "$GITHUB_REF_NAME" != "v$MANIFEST_VERSION" ]]; then
+            echo "::error::Release tag $GITHUB_REF_NAME does not match extension version $MANIFEST_VERSION."
+            exit 1
+          fi
+
+          # Zed fetches and builds the grammar. Packaging its local build
+          # directories prevents a fresh dev extension install.
+          git archive --format=zip --prefix="mufi-zed-${VERSION}/" \
+            --output="mufi-zed-${VERSION}.zip" HEAD:zed \
+            extension.toml Cargo.toml Cargo.lock src languages
           echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
 
       - name: Create release
@@ -26,6 +36,7 @@ jobs:
         with:
           name: Mufi for Zed ${{ github.ref_name }}
           files: mufi-zed-${{ env.VERSION }}.zip
+          fail_on_unmatched_files: true
           make_latest: true
           body: |
             Mufi ${{ github.ref_name }} adds syntax highlighting, bracket matching, indentation, and a symbol outline for `.mufi` files in Zed.
