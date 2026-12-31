@@ -37,3 +37,6 @@
 ["(" ")" "[" "]" "{" "}"] @punctuation.bracket
 ["." "," ";" ":"] @punctuation.delimiter
 ["#" "@"] @punctuation.special
+
+((line_comment) @comment.doc
+  (#match? @comment.doc "^//(/([^/]|$)|!)"))

@@ -1,0 +1,11 @@
+name = "Mufi ZON"
+grammar = "zig"
+path_suffixes = ["mufi.zon"]
+line_comments = ["// "]
+tab_size = 4
+brackets = [
+    { start = "{", end = "}", close = true, newline = true },
+    { start = "[", end = "]", close = true, newline = true },
+    { start = "(", end = ")", close = true, newline = true },
+    { start = '"', end = '"', close = true, newline = false },
+]

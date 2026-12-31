@@ -13,3 +13,7 @@ rev = "144c858a717a5babc7cdee97beff3f65e2b14989"
 [language_servers.mufiz]
 name = "MufiZ Language Server"
 languages = ["Mufi"]
+
+[grammars.zig]
+repository = "https://github.com/tree-sitter-grammars/tree-sitter-zig"
+rev = "6479aa13f32f701c383083d8b28360ebd682fb7d"
