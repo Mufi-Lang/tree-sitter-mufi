@@ -1,6 +1,6 @@
 id = "mufi"
 name = "Mufi"
-version = "0.1.1"
+version = "0.1.2"
 schema_version = 1
 authors = ["Mustafif Khan <me@mustafif.com>"]
 description = "Mufi-Lang syntax highlighting and navigation"
